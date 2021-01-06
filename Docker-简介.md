@@ -208,3 +208,15 @@ Insecure Registries:
  127.0.0.0/8
 Live Restore Enabled: false
 ```
+7. 安装 docker-compose
+
+通过访问 https://github.com/docker/compose/releases/latest 得到最新的 docker-compose 版本（例如：1.27.4）
+```
+[root@localhost ~]# curl -L https://github.com/docker/compose/releases/download/1.27.4/docker-compose-`uname -s`-`uname -m` -o /usr/bin/docker-compose
+[root@localhost ~]# chmod +x /usr/bin/docker-compose
+[root@localhost ~]# docker-compose version
+docker-compose version 1.27.4, build 40524192
+docker-py version: 4.3.1
+CPython version: 3.7.7
+OpenSSL version: OpenSSL 1.1.0l  10 Sep 2019
+```
