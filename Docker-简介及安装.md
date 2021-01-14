@@ -1,3 +1,9 @@
+- <a href="#简介">简介</a>
+- <a href="#核心概念与安装">核心概念与安装</a>
+    - <a href="#镜像">镜像</a>
+    - <a href="#容器">容器</a>
+    - <a href="#仓库">仓库</a>
+    - <a href="#安装">安装 Docker</a>
 ## 简介
 
 #### 什么是docker？
@@ -8,7 +14,7 @@ Docker项目已加入了Linux基金会，并遵循Apache2.0协议，全部开源
 
 Docker的构想是要实现“Build，Ship and Run Any App，Anywhere”，即通过对应用的封装(Packaging)、分发(Distribution)、部署(Deployment)、运行(Runtime)生命周期进行管理，达到应用组件“一次封装，到处运行”的目的。这里的应用组件，既可以是一个 Web应用、一个 编译环境，也可以是一套数据库平台服务，甚至是一个操作系统或集群。
 
-#### Linux容器技术（Linux Containers，LXC)
+#### Linux 容器技术
 IBM DeveloperWorks网站关于容器技术的描述十分准确:“容器有效地将由单个操作系统管理的资源划分到孤立的组中，以更好地在孤立的组之间平衡有冲突的资源使用需求。与虚拟化相比，这样既不需要指令级模拟，也不需要即时编译。容器可以在核心CPU本地运行指令，而不需要任何专门的解释机制。此外，也避免了准虚拟化(paravirtualization)和系统调用替 换中的复杂性。”
 
 LXC被集成到了主流Linux内核中，进而成为了Linux系统轻量级容器技术的事实标 准。从技术层面来看，LXC已经趟过了绝大部分的“坑”，完成了容器技术实 用化的大半历程。
@@ -45,178 +51,120 @@ Docker仓库类似于代码仓库，它是Docker集中存放镜像文件的场�
 
 当然，用户如果不希望公开分享自己的镜像文件，Docker也支持用户在 本地网络内创建一个只能自己访问的私有仓库。当用户创建了自己的镜像之 后就可以使用push命令将它上传到指定的公有或者私有仓库。这样用户下次 在另外一台机器上使用该镜像时，只需要将其从仓库上pull下来就可以了。
 
-#### 安装Docker
-docker官网： https://www.docker.com/products
-
-1. 在Ubuntu环境下安装Docker
-2. 在CentOs环境下安装Docker
-
-添加yum软件源：
-```
-[root@localhost ~]# yum provides '*/applydeltarpm'
-[root@localhost ~]# yum install deltarpm
-[root@localhost ~]# vim /etc/yum.repos.d/docker.repo
- …………
-[dockerrepo]
-name=Docker Repository
-baseurl=https://yum.dockerproject.org/repo/main/centos/$releasever/
-enabled=1
-gpgcheck=1
-gpgkey=https://yum.dockerproject.org/gpg
-…………
- ```
- 
-更新yum软件源缓存，安装docker-engine:
-```
-[root@localhost ~]# yum update
-[root@localhost ~]# yum install -y docker-engine
-```
-
-开启docker服务:
-```
-[root@localhost ~]# service docker start
-Redirecting to /bin/systemctl start docker.service
-[root@localhost ~]# 
-[root@localhost ~]# docker info         
-Containers: 0
- Running: 0
- Paused: 0
- Stopped: 0
-Images: 0
-Server Version: 17.05.0-ce
-………………
-Insecure Registries:
- 127.0.0.0/8
-Live Restore Enabled: false
-```
-
-----
-或者
-#### 检查前提条件
-1. 内核
-```
-[root@localhost ~]# uname -a
-Linux localhost.localdomain 3.10.0-862.el7.x86_64 #1 SMP Fri Apr 20 16:44:24 UTC 2018 x86_64 x86_64 x86_64 GNU/Linux
-```
-2. 检查Device Mapper
-```
-[root@localhost ~]# ll /sys/class/misc/device-mapper
-lrwxrwxrwx. 1 root root 0 Nov  8 11:12 /sys/class/misc/device-mapper -> ../../devices/virtual/misc/device-mapper
-```
-#### 安装Docker
+#### 安装
 1. 移除旧版本
-```
-[root@localhost ~]# sudo yum remove docker \
-docker-client \
-docker-client-latest \
-docker-common \
-docker-latest \
-docker-latest-logrotate \
-docker-logrotate \
-docker-selinux \
-docker-engine-selinux \
-docker-engine
-Loaded plugins: fastestmirror
-No Match for argument: docker
-No Match for argument: docker-client
-No Match for argument: docker-client-latest
-No Match for argument: docker-common
-No Match for argument: docker-latest
-No Match for argument: docker-latest-logrotate
-No Match for argument: docker-logrotate
-No Match for argument: docker-selinux
-No Match for argument: docker-engine-selinux
-No Match for argument: docker-engine
-No Packages marked for removal
-```
+    ```
+    [root@localhost ~]# sudo yum remove docker \
+    docker-client \
+    docker-client-latest \
+    docker-common \
+    docker-latest \
+    docker-latest-logrotate \
+    docker-logrotate \
+    docker-selinux \
+    docker-engine-selinux \
+    docker-engine
+    Loaded plugins: fastestmirror
+    No Match for argument: docker
+    No Match for argument: docker-client
+    No Match for argument: docker-client-latest
+    No Match for argument: docker-common
+    No Match for argument: docker-latest
+    No Match for argument: docker-latest-logrotate
+    No Match for argument: docker-logrotate
+    No Match for argument: docker-selinux
+    No Match for argument: docker-engine-selinux
+    No Match for argument: docker-engine
+    No Packages marked for removal
+    ```
 2. 安装依赖
-```
-[root@localhost ~]# sudo yum install -y yum-utils device-mapper-persistent-data lvm2
-```
+    ```
+    [root@localhost ~]# sudo yum install -y yum-utils device-mapper-persistent-data lvm2
+    ```
 3. 添加软件源
-```
-[root@localhost ~]# sudo yum-config-manager --add-repo http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo
-Loaded plugins: fastestmirror
-adding repo from: http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo
-grabbing file http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo to /etc/yum.repos.d/docker-ce.repo
-repo saved to /etc/yum.repos.d/docker-ce.repo
-```
+    ```
+    [root@localhost ~]# sudo yum-config-manager --add-repo http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo
+    Loaded plugins: fastestmirror
+    adding repo from: http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo
+    grabbing file http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo to /etc/yum.repos.d/docker-ce.repo
+    repo saved to /etc/yum.repos.d/docker-ce.repo
+    ```
 4. 更新yum缓存
-```
-[root@localhost ~]# sudo yum makecache fast
-Loaded plugins: fastestmirror
-Loading mirror speeds from cached hostfile
- * base: mirrors.163.com
- * extras: centos.ustc.edu.cn
- * updates: mirrors.163.com
-base                                                                                                | 3.6 kB  00:00:00     
-docker-ce-stable                                                                                    | 2.9 kB  00:00:00     
-extras                                                                                              | 3.4 kB  00:00:00     
-updates                                                                                             | 3.4 kB  00:00:00     
-docker-ce-stable/x86_64/primary_db                                                                  |  17 kB  00:00:00     
-Metadata Cache Created
-```
+    ```
+    [root@localhost ~]# sudo yum makecache fast
+    Loaded plugins: fastestmirror
+    Loading mirror speeds from cached hostfile
+     * base: mirrors.163.com
+     * extras: centos.ustc.edu.cn
+     * updates: mirrors.163.com
+    base                                                                                                | 3.6 kB  00:00:00     
+    docker-ce-stable                                                                                    | 2.9 kB  00:00:00     
+    extras                                                                                              | 3.4 kB  00:00:00     
+    updates                                                                                             | 3.4 kB  00:00:00     
+    docker-ce-stable/x86_64/primary_db                                                                  |  17 kB  00:00:00     
+    Metadata Cache Created
+    ```
 5. 安装docker软件包
-```
-[root@localhost ~]# sudo yum -y install docker-ce
-```
+    ```
+    [root@localhost ~]# sudo yum -y install docker-ce
+    ```
 6. 确认是否正常
-```
-[root@localhost ~]# sudo systemctl start docker
-[root@localhost ~]# sudo docker info
-Containers: 0
- Running: 0
- Paused: 0
- Stopped: 0
-Images: 0
-Server Version: 18.06.1-ce
-Storage Driver: overlay2
- Backing Filesystem: xfs
- Supports d_type: true
- Native Overlay Diff: true
-Logging Driver: json-file
-Cgroup Driver: cgroupfs
-Plugins:
- Volume: local
- Network: bridge host macvlan null overlay
- Log: awslogs fluentd gcplogs gelf journald json-file logentries splunk syslog
-Swarm: inactive
-Runtimes: runc
-Default Runtime: runc
-Init Binary: docker-init
-containerd version: 468a545b9edcd5932818eb9de8e72413e616e86e
-runc version: 69663f0bd4b60df09991c08812a60108003fa340
-init version: fec3683
-Security Options:
- seccomp
-  Profile: default
-Kernel Version: 3.10.0-862.el7.x86_64
-Operating System: CentOS Linux 7 (Core)
-OSType: linux
-Architecture: x86_64
-CPUs: 1
-Total Memory: 991.7MiB
-Name: localhost.localdomain
-ID: XFWR:FJ3C:NFAZ:72PN:4LBQ:FEVM:Q6LD:AIEP:4AAF:3R2O:IA3W:4XW4
-Docker Root Dir: /var/lib/docker
-Debug Mode (client): false
-Debug Mode (server): false
-Registry: https://index.docker.io/v1/
-Labels:
-Experimental: false
-Insecure Registries:
- 127.0.0.0/8
-Live Restore Enabled: false
-```
+    ```
+    [root@localhost ~]# sudo systemctl start docker
+    [root@localhost ~]# sudo docker info
+    Containers: 0
+     Running: 0
+     Paused: 0
+     Stopped: 0
+    Images: 0
+    Server Version: 18.06.1-ce
+    Storage Driver: overlay2
+     Backing Filesystem: xfs
+     Supports d_type: true
+     Native Overlay Diff: true
+    Logging Driver: json-file
+    Cgroup Driver: cgroupfs
+    Plugins:
+     Volume: local
+     Network: bridge host macvlan null overlay
+     Log: awslogs fluentd gcplogs gelf journald json-file logentries splunk syslog
+    Swarm: inactive
+    Runtimes: runc
+    Default Runtime: runc
+    Init Binary: docker-init
+    containerd version: 468a545b9edcd5932818eb9de8e72413e616e86e
+    runc version: 69663f0bd4b60df09991c08812a60108003fa340
+    init version: fec3683
+    Security Options:
+     seccomp
+      Profile: default
+    Kernel Version: 3.10.0-862.el7.x86_64
+    Operating System: CentOS Linux 7 (Core)
+    OSType: linux
+    Architecture: x86_64
+    CPUs: 1
+    Total Memory: 991.7MiB
+    Name: localhost.localdomain
+    ID: XFWR:FJ3C:NFAZ:72PN:4LBQ:FEVM:Q6LD:AIEP:4AAF:3R2O:IA3W:4XW4
+    Docker Root Dir: /var/lib/docker
+    Debug Mode (client): false
+    Debug Mode (server): false
+    Registry: https://index.docker.io/v1/
+    Labels:
+    Experimental: false
+    Insecure Registries:
+     127.0.0.0/8
+    Live Restore Enabled: false
+    ```
 7. 安装 docker-compose
 
 通过访问 https://github.com/docker/compose/releases/latest 得到最新的 docker-compose
-```
-[root@localhost ~]# curl -L https://github.com/docker/compose/releases/download/1.27.4/docker-compose-`uname -s`-`uname -m` -o /usr/bin/docker-compose
-[root@localhost ~]# chmod +x /usr/bin/docker-compose
-[root@localhost ~]# docker-compose version
-docker-compose version 1.27.4, build 40524192
-docker-py version: 4.3.1
-CPython version: 3.7.7
-OpenSSL version: OpenSSL 1.1.0l  10 Sep 2019
-```
+    ```
+    [root@localhost ~]# curl -L https://github.com/docker/compose/releases/download/1.27.4/docker-compose-`uname -s`-`uname -m` -o /usr/bin/docker-compose
+    [root@localhost ~]# chmod +x /usr/bin/docker-compose
+    [root@localhost ~]# docker-compose version
+    docker-compose version 1.27.4, build 40524192
+    docker-py version: 4.3.1
+    CPython version: 3.7.7
+    OpenSSL version: OpenSSL 1.1.0l  10 Sep 2019
+    ```
