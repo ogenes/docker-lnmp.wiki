@@ -158,7 +158,7 @@ Docker仓库类似于代码仓库，它是Docker集中存放镜像文件的场�
     ```
 7. 安装 docker-compose
 
-通过访问 https://github.com/docker/compose/releases/latest 得到最新的 docker-compose
+    通过访问 https://github.com/docker/compose/releases/latest 得到最新的 docker-compose
     ```
     [root@localhost ~]# curl -L https://github.com/docker/compose/releases/download/1.27.4/docker-compose-`uname -s`-`uname -m` -o /usr/bin/docker-compose
     [root@localhost ~]# chmod +x /usr/bin/docker-compose
